@@ -179,6 +179,8 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
 .dvdr span{background:#faf3ff;padding:0 12px;position:relative;font-size:13px;color:#9b6bbf;font-weight:600;}
 .f2tag{font-size:12px;color:#c0763f;font-weight:700;margin-left:4px;}
 .fc.dis{opacity:.4;pointer-events:none;}
+.bearbar{position:sticky;top:0;z-index:60;background:#fdf5ea;border-bottom:1px solid #eadfcc;line-height:0;}
+.bearbar canvas{display:block;width:100%;max-width:380px;margin:0 auto;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;}
 </style>
 </head>
 <body>
@@ -225,6 +227,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
     <div class="modal-btn skip" id="src-other" style="cursor:pointer;">其他管道（朋友介紹／路過店面等）</div>
   </div>
 </div>
+<div class="bearbar" aria-hidden="true"><canvas id="bearCv" width="200" height="52"></canvas></div>
 <div class="hd">
   <h1>🎂 吉門製甜</h1>
   <p>Jimon · 客製化鮮奶油蛋糕訂購</p>
@@ -912,6 +915,7 @@ function goStep(n){
 }
 
 function updateUI(){
+  if(window.bearSync)bearSync();
   for(var i=1;i<=5;i++){
     var d=document.getElementById("d"+i);
     if(i<S.step){d.className="sd dn";d.textContent="✓";}
@@ -1354,7 +1358,7 @@ window.addEventListener("DOMContentLoaded",function(){
     var dv=document.getElementById("iDate")&&document.getElementById("iDate").value;
     var m=(dv?new Date(dv):new Date()).getMonth()+1; // 取貨日期月份
     if(idx===2) return (m>=5&&m<=8); // 芒果 夏季
-    if(idx===3) return (m>=11||m<=4); // 草莓 冬季（跨年）
+    if(idx===3) return (m>=12||m<=4); // 草莓 12-4月
     return true;
   }
   function lockOutOfSeasonFruits(){
@@ -1540,6 +1544,140 @@ window.addEventListener("DOMContentLoaded",function(){
   });
 });
 
+</script>
+<script>
+(function(){
+  var cv=document.getElementById("bearCv");if(!cv)return;
+  var ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=false;
+  var W=200,H=52,GROUND=44,GY=42;
+  var CREAM_COL=["#fffaf0","#fffaf0","#b9da8f","#c9a27a","#d8b690","#e4eeb0","#f0c98a","#c98f62","#cfe3a8","#d99b5a","#bdb7b3","#8b5a3c","#a47551","#d4a35f"];
+  var FILL_COL={"生巧克力":["#5b3a29","#3e2518"],"酒香生巧克力":["#6b2f3a","#4a1d28"],"法式烤布蕾":["#ffd83d","#c97a1e"],"綜合莓果庫利（果凍）":["#c8365a","#8e2040"],"抹茶生巧克力":["#6f8f4a","#4a6a2c"],"奶茶烤布蕾":["#d4a574","#8a5a30"]};
+  var STOPS=[6,32,58,84,110,110],CATX=176;
+  var PAL={k:"#4a3426",b:"#e8a04c",l:"#fff0d8",w:"#ffffff",s:"#c9d2da",t:"#3ba3c4"};
+  function jk(m){return "..bk"+m+"kb..";}
+  var TOP=[
+  "....kkkkkkkk....","....kwswwswk....","....kwswwswk....","....kwswwswk....","....kkkkkkkk....",
+  "..kkkbbbbbbkkk..","..klkbbbbbbklk..","..kkkbbbbbbkkk..",
+  "...kbbkbbkbbk...","...kbbllllbbk...","...kblllkllbk...","....kkbbbbkk....",
+  "...kkttttttkk...",
+  jk("wwwttwww"),jk("wwwwtwww"),jk("wwswwsww"),jk("wwswwsww"),jk("wwwwwwww")];
+  var LEG_A=["....kbbbbbbk....","....kbbk.kbbk...","....kbbk.kbbk...","...kkbbk.kbbkk.."];
+  var LEG_B=["....kbbbbbbk....",".....kbbbbk.....",".....kbbbbk.....","....kkbbbbkk...."];
+  var st={x:-24,tx:STOPS[0],t:0,step:1,timer:null,sc:0,lf:null,lr:null,pf:99,pr:99,p2:99,l2:null,cx:215,ph:0};
+  function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
+  function spr(rows,x,y,pal){for(var j=0;j<rows.length;j++)for(var i=0;i<rows[j].length;i++){var ch=rows[j].charAt(i);if(ch!==".")R(x+i,y+j,1,1,pal[ch]);}}
+  var SL={
+    "無籽葡萄":{p:{d:"#5f9a35",g:"#8fc15a",l:"#e2f3b4"},r:[".dddd.","dggggd","dgllgd","dgllgd","dggggd",".dddd."]},
+    "台灣芒果":{p:{o:"#e8901c",y:"#ffcf4a",h:"#ffe58a"},r:[".ooooo.","oyhhhyo",".oyyyo.","..ooo.."]},
+    "台灣草莓":{p:{g:"#4a9a4a",r:"#d93a4a",p:"#f7a8b0",y:"#ffe9a0"},r:["..ggg..",".rrrrr.","rpypypr","rrppprr",".rrprr.","..rrr.."]},
+    "炒蘋果":{p:{c:"#b8742a",h:"#f0c067",m:"#d9953a"},r:[".cccc.","chhmhc","chmhhc",".cccc."]},
+    "炒蘋果（+肉桂）":{p:{c:"#b8742a",h:"#f0c067",m:"#d9953a",n:"#7a3b14"},r:[".cccc.","chnmhc","cmhnhc",".cccc."]}
+  };
+  function slice(name,x,yb){var d=SL[name];if(!d)return;spr(d.r,x,yb-d.r.length+1,d.p);}
+  function creamCol(){var i=CREAM.indexOf(S.cream);return CREAM_COL[i>=0?i:0];}
+  function cake(x0){
+    var Wd=24,step=S.step,sp="#f6e1b0",sp2="#dfc08a",edge="#a98763";
+    R(x0-3,GY,Wd+6,2,"#e6dfd3");R(x0-1,GY+2,Wd+2,1,"#cfc6b6");
+    if(!S.size&&step<2)return;
+    var f2=(step>=3&&S.fill2&&S.fill2!=="不加第二層"&&FILL_COL[S.fill2])?FILL_COL[S.fill2]:null;
+    var ex=f2?6:0;
+    var top=((step>=2)?15:11)+ex;R(x0-2,GY-top,Wd+4,top,edge);
+    R(x0,GY-4,Wd,4,sp);R(x0,GY-1,Wd,1,sp2);
+    var fc=(step>=3)?(FILL_COL[S.fill]||[sp,sp]):[sp,sp];
+    var pf=(st.pf<6)?Math.round((6-st.pf)*1.2):0;
+    R(x0,GY-7-pf,Wd,3,fc[0]);
+    if(step>=3){R(x0,GY-7-pf,Wd,1,fc[1]);R(x0,GY-5-pf,Wd,1,fc[1]);}
+    R(x0,GY-10,Wd,3,sp);
+    if(f2){
+      R(x0,GY-16,Wd,3,sp);
+      var p2=(st.p2<6)?Math.round((6-st.p2)*1.2):0;
+      R(x0,GY-13-p2,Wd,3,f2[0]);R(x0,GY-13-p2,Wd,1,f2[1]);R(x0,GY-11-p2,Wd,1,f2[1]);
+    }
+    if(step>=2){
+      var cc=creamCol();
+      R(x0-1,GY-14-ex,Wd+2,4,cc);R(x0-1,GY-10-ex,1,9+ex,cc);R(x0+Wd,GY-10-ex,1,9+ex,cc);
+      R(x0+3,GY-10-ex,2,2,cc);R(x0+11,GY-10-ex,2,3,cc);R(x0+18,GY-10-ex,2,2,cc);
+      R(x0-1,GY-14-ex,Wd+2,1,"rgba(255,255,255,.5)");
+    }
+    if(step>=4&&S.fruit&&S.fruit!=="不加水果"){var pr=(st.pr<6)?Math.round((6-st.pr)*2):0;slice(S.fruit,x0,GY-14-ex-pr);slice(S.fruit,x0+Wd-7,GY-14-ex-pr);}
+    if(step>=5){var fl=(Math.floor(st.t/4)%2)?-1:0;R(x0+11,GY-20-ex,2,6,"#ffd6e0");R(x0+11,GY-18-ex,2,1,"#f59ab5");R(x0+11,GY-22-ex+fl,2,2,"#ffb830");R(x0+11,GY-23-ex+fl,1,1,"#ff8a2a");}
+  }
+  function heart(x,y){R(x+1,y,1,1,"#f4708b");R(x+3,y,1,1,"#f4708b");R(x,y+1,5,1,"#f4708b");R(x+1,y+2,3,1,"#f4708b");R(x+2,y+3,1,1,"#f4708b");}
+  var CATP={k:"#3a2a22",t:"#c0895a",d:"#7a4a2a",w:"#ffffff",p:"#f5bccb",e:"#1c1c1c"};
+  var CAT=[
+  "..kk........kk..",".kptk......ktpk.",".kpttkddddkttpk.",".kttttddddttttk.",
+  ".kttwwwddwwwttk.",".kwweewwwweewwk.",".kwweewwwweewwk.",".kwppwwwwwwppwk.",
+  ".kwwwwwkkwwwwwk.","..kkwwwwwwwwkk..","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",
+  ".kwtwwwwwwwwtwk.",".kwttwwwwwwttwk.",
+  "..kwwwwwwwwwwk..","..kkwwwwwwwwkk.."];
+  var CLEG_A=["...kwwk..kwwk...","...kwwk..kwwk...","...kwwk..kwwk...","..kkwwk..kwwkk.."];
+  var CLEG_B=["....kwwwwwwk....","....kwwwwwwk....","....kwwwwwwk....","...kkwwwwwwkk..."];
+  function drawCat(cx,cy,phase,happy){
+    var k=CATP.k,t=CATP.t;
+    var sw=phase?1:0;
+    R(cx+14,cy+11-sw,3,7,k);R(cx+15,cy+12-sw,1,5,t);R(cx+16,cy+9-sw,2,4,k);R(cx+16,cy+10-sw,1,2,t);
+    spr(CAT,cx,cy,CATP);
+    spr(phase?CLEG_B:CLEG_A,cx,cy+16,CATP);
+    if(happy){R(cx+4,cy+5,2,2,"#fff");R(cx+10,cy+5,2,2,"#fff");R(cx+4,cy+6,1,1,k);R(cx+5,cy+5,1,1,k);R(cx+10,cy+5,1,1,k);R(cx+11,cy+6,1,1,k);}
+  }
+  function wx(x,w){var P=W+w+8;return ((x%P)+P)%P-w-4;}
+  function bg(){
+    var sc=st.sc;
+    R(0,0,W,16,"#d9eef0");R(0,16,W,12,"#e6f3ec");R(0,28,W,GROUND-28,"#f6f2dc");
+    R(168,4,9,9,"#ffe08a");R(167,6,11,5,"#ffe08a");R(169,3,7,11,"#ffe08a");
+    [[0,8],[90,15],[160,5]].forEach(function(c){var x=wx(c[0]+st.t*0.12-sc*0.1,14);R(x,c[1],14,4,"#fff");R(x+3,c[1]-2,8,3,"#fff");R(x+9,c[1]-1,6,3,"#fff");});
+    R(0,34,W,10,"#d3e6c6");
+    [[10,5],[44,8],[88,4],[130,7],[170,5]].forEach(function(h){var x=wx(h[0]-sc*0.25,24);R(x,34-h[1],24,h[1],"#d3e6c6");R(x+4,34-h[1]-2,16,2,"#d3e6c6");});
+    [[22,25],[116,27],[188,24]].forEach(function(t){var x=wx(t[0]-sc*0.6,8);R(x+3,t[1]+8,2,5,"#a98763");R(x,t[1]+2,8,7,"#9cc78a");R(x+2,t[1],4,2,"#9cc78a");R(x+2,t[1]+3,2,2,"#b6d9a4");});
+    for(var f=0;f<8;f++){R((f*27+4)%W,2,1,1,"#fff");}
+    R(0,0,W,1,"#fff");
+    for(var b=0;b<10;b++){var bx=b*22+4;var col=["#f4a6b8","#ffd98a","#a6d8e6"][b%3];R(bx,1,3,1,col);R(bx+1,2,1,1,col);}
+    R(0,GROUND,W,H-GROUND,"#bfdcae");R(0,GROUND,W,1,"#a3c892");
+    [[12,47,"#f4a6b8"],[47,49,"#ffd98a"],[90,47,"#fff"],[128,50,"#f4a6b8"],[176,47,"#ffd98a"],[63,50,"#fff"],[150,48,"#a6d8e6"]].forEach(function(q){R(wx(q[0]-sc,2),q[1],2,2,q[2]);});
+    for(var g=0;g<9;g++){var gx=wx(g*24+6-sc,3);R(gx,GROUND+1,1,2,"#a3c892");R(gx+2,GROUND+1,1,2,"#a3c892");}
+  }
+  function draw(){
+    bg();
+    for(var i=0;i<5;i++){var on=(i+1)<=st.step;R(STOPS[i]+7,GROUND+4,3,3,on?"#5c7a5a":"#ffffff");}
+    var cel=(st.step===6&&st.ph>=16),moving=Math.abs(st.x-st.tx)>0.6;
+    var jump=cel?-Math.abs(Math.round(Math.sin(st.t/3)*4)):0;
+    var phase=Math.floor(st.t/(moving?3:4))%2;
+    var bob=phase?-1:0;
+    var bx=Math.round(st.x),by=GROUND-22+jump+bob;
+    var ho=(st.step===6)?Math.min(1,st.ph/16):0;
+    var ox=Math.round(21*ho),lift=Math.round(Math.sin(ho*Math.PI)*5);
+    ctx.save();ctx.translate(ox,-lift);cake(bx+17);ctx.restore();
+    R(bx+3,GROUND,10,1,"rgba(90,70,50,.18)");
+    spr(TOP,bx,by,PAL);
+    spr(phase?LEG_B:LEG_A,bx,by+18-bob,PAL);
+    if(phase){R(bx+1,by+14,1,3,PAL.b);R(bx+14,by+15,1,2,PAL.b);}
+    if(st.step===6&&ho>0&&ho<1){R(bx+14,by+12,4,2,PAL.b);R(bx+18,by+12,1,2,PAL.k);}
+    if(st.cx<210){var cj=cel?-Math.abs(Math.round(Math.sin(st.t/3+1)*3)):0;drawCat(Math.round(st.cx),GROUND-20+cj,Math.floor(st.t/(st.cx>CATX?3:5))%2,cel);
+      if(cel){var hr=Math.floor(st.t/2)%10;heart(Math.round(st.cx)+5,GROUND-28-hr);heart(Math.round(st.cx)-12,GROUND-30-((hr+5)%10));}}
+    if(cel){var sx=[[146,6],[166,3],[188,6],[136,14],[120,5]];
+      for(var s=0;s<sx.length;s++){if((Math.floor(st.t/4)+s)%2===0){var X=sx[s][0],Y=sx[s][1];R(X,Y-1,1,3,"#ffcf3f");R(X-1,Y,3,1,"#ffcf3f");}}}
+  }
+  function loop(){
+    if(document.hidden)return;
+    st.t++;
+    if(st.step===6){if(st.cx>CATX)st.cx=Math.max(CATX,st.cx-1.2);else st.ph++;}else{st.cx=215;st.ph=0;}
+    var d=st.tx-st.x;
+    if(Math.abs(d)>0.6){var v=Math.min(1.4,Math.abs(d));st.x+=(d>0?1:-1)*v;st.sc+=(d>0?1:-1)*v;}else{st.x=st.tx;st.sc+=(st.step===6?0.3:0.6);}
+    if(st.lf!==S.fill){if(st.lf!==null)st.pf=0;st.lf=S.fill;}
+    if(st.lr!==S.fruit){if(st.lr!==null)st.pr=0;st.lr=S.fruit;}
+    if(st.l2!==S.fill2){if(st.l2!==null)st.p2=0;st.l2=S.fill2;}
+    if(st.p2<12)st.p2++;if(st.pf<12)st.pf++;if(st.pr<12)st.pr++;
+    draw();
+  }
+  var reduce=false;
+  window.bearSync=function(){
+    st.step=S.step;st.tx=STOPS[Math.min(S.step,6)-1];
+    if(reduce){st.x=st.tx;draw();return;}
+    if(!st.timer)st.timer=setInterval(loop,70);
+    draw();
+  };
+  window.bearSync();
+})();
 </script>
 </body>
 </html>
