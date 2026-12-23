@@ -6,7 +6,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>吉門製甜 · 客製化訂購 [v6.3-bear]</title>
+<title>吉門製甜 · 客製化訂購 [v6.10-oven]</title>
 <style>
 :root{--sg:#8faa8b;--sgd:#5c7a5a;--sgl:#c8d8c4;--cr:#faf7f2;--gd:#c9a96e;--gdl:#e8d5a8;--tx:#3a3228;--txl:#7a6f65;--bd:#e8e0d8;}
 *{box-sizing:border-box;margin:0;padding:0;font-family:"PingFang TC","Microsoft JhengHei",Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
@@ -1552,7 +1552,7 @@ window.addEventListener("DOMContentLoaded",function(){
   var W=200,H=52,GROUND=44,GY=42;
   var CREAM_COL=["#fffaf0","#fffaf0","#b9da8f","#c9a27a","#d8b690","#e4eeb0","#f0c98a","#c98f62","#cfe3a8","#d99b5a","#bdb7b3","#8b5a3c","#a47551","#d4a35f"];
   var FILL_COL={"生巧克力":["#5b3a29","#3e2518"],"酒香生巧克力":["#6b2f3a","#4a1d28"],"法式烤布蕾":["#ffd83d","#c97a1e"],"綜合莓果庫利（果凍）":["#c8365a","#8e2040"],"抹茶生巧克力":["#6f8f4a","#4a6a2c"],"奶茶烤布蕾":["#d4a574","#8a5a30"]};
-  var STOPS=[6,32,58,84,110,110],CATX=176;
+  var STOPS=[6,22,38,54,70,70],CATX=128,HX=150,CAMT=[0,38,60,60,60,60];
   var PAL={k:"#4a3426",b:"#e8a04c",l:"#fff0d8",w:"#ffffff",s:"#c9d2da",t:"#3ba3c4"};
   function jk(m){return "..bk"+m+"kb..";}
   var TOP=[
@@ -1563,7 +1563,7 @@ window.addEventListener("DOMContentLoaded",function(){
   jk("wwwttwww"),jk("wwwwtwww"),jk("wwswwsww"),jk("wwswwsww"),jk("wwwwwwww")];
   var LEG_A=["....kbbbbbbk....","....kbbk.kbbk...","....kbbk.kbbk...","...kkbbk.kbbkk.."];
   var LEG_B=["....kbbbbbbk....",".....kbbbbk.....",".....kbbbbk.....","....kkbbbbkk...."];
-  var st={x:-24,tx:STOPS[0],t:0,step:1,timer:null,sc:0,lf:null,lr:null,pf:99,pr:99,p2:99,l2:null,cx:215,ph:0};
+  var st={x:-24,tx:STOPS[0],t:0,step:1,timer:null,sc:0,lf:null,lr:null,pf:99,pr:99,p2:99,l2:null,cx:215,ph:0,cam:0,hx:240};
   function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
   function spr(rows,x,y,pal){for(var j=0;j<rows.length;j++)for(var i=0;i<rows[j].length;i++){var ch=rows[j].charAt(i);if(ch!==".")R(x+i,y+j,1,1,pal[ch]);}}
   var SL={
@@ -1603,22 +1603,91 @@ window.addEventListener("DOMContentLoaded",function(){
     if(step>=5){var fl=(Math.floor(st.t/4)%2)?-1:0;R(x0+11,GY-20-ex,2,6,"#ffd6e0");R(x0+11,GY-18-ex,2,1,"#f59ab5");R(x0+11,GY-22-ex+fl,2,2,"#ffb830");R(x0+11,GY-23-ex+fl,1,1,"#ff8a2a");}
   }
   function heart(x,y){R(x+1,y,1,1,"#f4708b");R(x+3,y,1,1,"#f4708b");R(x,y+1,5,1,"#f4708b");R(x+1,y+2,3,1,"#f4708b");R(x+2,y+3,1,1,"#f4708b");}
-  var CATP={k:"#3a2a22",t:"#c0895a",d:"#7a4a2a",w:"#ffffff",p:"#f5bccb",e:"#1c1c1c"};
+  var CATP={k:"#3a2a22",o:"#eda843",s:"#c47a22",m:"#fff0d4",w:"#ffffff",p:"#f5a9b8"};
   var CAT=[
-  "..kk........kk..",".kptk......ktpk.",".kpttkddddkttpk.",".kttttddddttttk.",
-  ".kttwwwddwwwttk.",".kwweewwwweewwk.",".kwweewwwweewwk.",".kwppwwwwwwppwk.",
-  ".kwwwwwkkwwwwwk.","..kkwwwwwwwwkk..","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",
-  ".kwtwwwwwwwwtwk.",".kwttwwwwwwttwk.",
-  "..kwwwwwwwwwwk..","..kkwwwwwwwwkk.."];
-  var CLEG_A=["...kwwk..kwwk...","...kwwk..kwwk...","...kwwk..kwwk...","..kkwwk..kwwkk.."];
-  var CLEG_B=["....kwwwwwwk....","....kwwwwwwk....","....kwwwwwwk....","...kkwwwwwwkk..."];
+  "..kk........kk..",
+  "..kpok....kopk..",
+  "..kooksssskook..",
+  "..kooossssoook..",
+  "..koooossooook..",
+  "..kooooooooook..",
+  "..kooooooooook..",
+  "..kooommmmoook..",
+  "..koommmmmmook..",
+  "..kkommmmmmokk..",
+  "..kkoooooookk...",
+  ".koooowwwwooook.",
+  ".koooowwwwooook.",
+  ".kosoowwwwoosok.",
+  ".kosokwwwwkosok.",
+  "..kkokwwwwkokk..",
+  "...kooooooook...",
+  "...kkooooookk..."];
+  var CLEG_A=["....kook.kook...","....kook.kook...","....kook.kook...","...kkook.kookk.."];
+  var CLEG_B=["....kooooook....","....kooooook....","....kooooook....","...kkooooookk..."];
   function drawCat(cx,cy,phase,happy){
-    var k=CATP.k,t=CATP.t;
-    var sw=phase?1:0;
-    R(cx+14,cy+11-sw,3,7,k);R(cx+15,cy+12-sw,1,5,t);R(cx+16,cy+9-sw,2,4,k);R(cx+16,cy+10-sw,1,2,t);
+    var k=CATP.k,o=CATP.o,s=CATP.s,pk="#efb4a4",br="#b05a4a",ey="#6b4020";
+    var wg=Math.sin(st.t*(happy?0.55:0.4)),A0=(0.15+0.85*(wg+1)/2)*1.4-0.5,tp=[],q;
+    for(q=0;q<=5;q++){var an=A0+q*0.12,L=q*1.7;tp.push([Math.round(11+Math.cos(an)*L),Math.round(16-Math.sin(an)*L)]);}
+    for(q=0;q<tp.length;q++)R(cx+tp[q][0]-1,cy+tp[q][1]-1,4,4,k);
+    for(q=0;q<tp.length;q++){R(cx+tp[q][0],cy+tp[q][1],2,2,o);if(q===3)R(cx+tp[q][0],cy+tp[q][1],2,1,s);}
     spr(CAT,cx,cy,CATP);
-    spr(phase?CLEG_B:CLEG_A,cx,cy+16,CATP);
-    if(happy){R(cx+4,cy+5,2,2,"#fff");R(cx+10,cy+5,2,2,"#fff");R(cx+4,cy+6,1,1,k);R(cx+5,cy+5,1,1,k);R(cx+10,cy+5,1,1,k);R(cx+11,cy+6,1,1,k);}
+    spr(phase?CLEG_B:CLEG_A,cx,cy+18,CATP);
+    R(cx+3,cy+7,2,2,pk);R(cx+11,cy+7,2,2,pk);
+    
+    if(happy){
+      R(cx+4,cy+4,1,1,k);R(cx+5,cy+5,1,1,k);R(cx+4,cy+6,1,1,k);
+      R(cx+11,cy+4,1,1,k);R(cx+10,cy+5,1,1,k);R(cx+11,cy+6,1,1,k);
+      R(cx+7,cy+7,2,1,"#f5a9b8");R(cx+6,cy+8,1,1,k);R(cx+7,cy+9,2,1,k);R(cx+9,cy+8,1,1,k);
+    }else{
+      R(cx+5,cy+5,1,2,k);R(cx+10,cy+5,1,2,k);
+      R(cx+7,cy+7,2,1,"#f5a9b8");R(cx+7,cy+8,2,1,k);
+    }
+  }
+  function fan(cx,cy){
+    var W=[5,9,11,11,13,13,13,13,13,11,11,9,5];
+    for(var i=0;i<13;i++){R(cx-(W[i]>>1),cy-6+i,W[i],1,"#7a4d2a");}
+    for(var j=1;j<12;j++){var w2=W[j]-2;R(cx-(w2>>1),cy-6+j,w2,1,"#d38f45");}
+    R(cx,cy-5,1,11,"#7a4d2a");R(cx-5,cy,11,1,"#7a4d2a");R(cx-1,cy-1,3,3,"#7a4d2a");
+  }
+  function fan9(cx,cy){
+    var W=[3,7,9,9,9,9,9,7,3];
+    for(var i=0;i<9;i++){R(cx-(W[i]>>1),cy-4+i,W[i],1,"#7a4d2a");}
+    for(var j=1;j<8;j++){var w2=W[j]-2;R(cx-(w2>>1),cy-4+j,w2,1,"#d38f45");}
+    R(cx,cy-3,1,7,"#7a4d2a");R(cx-3,cy,7,1,"#7a4d2a");R(cx-1,cy-1,3,3,"#7a4d2a");
+  }
+  function drawOven(x){
+    var y=19;
+    R(x+2,y+22,3,3,"#59636d");R(x+31,y+22,3,3,"#59636d");
+    R(x,y,36,22,"#4a5560");R(x+1,y+1,34,20,"#c9d0d6");R(x+1,y+1,34,1,"#e4e9ed");
+    R(x+2,y+3,6,16,"#2d3742");R(x+3,y+4,4,2,"#8fd4a8");
+    R(x+3,y+8,1,1,"#e5e8ec");R(x+5,y+8,1,1,"#e5e8ec");R(x+3,y+11,1,1,"#f0b84a");R(x+5,y+11,1,1,"#e5e8ec");R(x+3,y+14,1,1,"#e5e8ec");R(x+5,y+14,1,1,"#e26a5a");R(x+4,y+17,2,1,"#9aa5af");
+    R(x+9,y+2,26,18,"#59636d");
+    R(x+10,y+3,24,16,"#3a2a1e");R(x+11,y+4,22,14,"#ffc46b");
+    fan9(x+17,y+10);fan9(x+27,y+10);
+    R(x+11,y+14,22,1,"#a8743a");R(x+11,y+10,22,1,"#e0a050");
+    R(x+9,y+19,26,2,"#aab3bb");R(x+9,y+19,26,1,"#e4e9ed");R(x+8,y+21,28,1,"#59636d");
+  }
+  function steam(x,y,n,sp){
+    for(var i=0;i<n;i++){
+      var ph=((st.t*0.5+i*7)%22)/22;
+      var yy=Math.round(y-ph*20),xx=Math.round(x+(i-(n-1)/2)*sp+Math.sin(st.t/5+i*1.7)*2);
+      var a=(1-ph)*0.85;
+      R(xx,yy,3,3,"rgba(120,140,160,"+(a*0.35).toFixed(2)+")");
+      R(xx,yy,2,2,"rgba(255,255,255,"+a.toFixed(2)+")");
+      R(xx+1,yy-2,2,2,"rgba(255,255,255,"+(a*0.7).toFixed(2)+")");
+    }
+  }
+  function drawHouse(x,open){
+    R(x+4,30,38,14,"#b59a76");R(x+5,31,36,13,"#fbeed7");
+    for(var r=0;r<8;r++){var rw=14+Math.round(r*4.6),lx=x+Math.round((46-rw)/2);R(lx,22+r,rw,1,"#a85a56");if(r<7)R(lx+1,22+r,rw-2,1,"#e58d86");}
+    R(x+33,17,4,8,"#a85a56");R(x+34,17,2,8,"#b5736b");
+    R(x+8,34,9,7,"#8a6a4a");R(x+9,35,7,5,"#bfe3ee");R(x+12,35,1,5,"#fff");R(x+9,37,7,1,"#fff");
+    R(x+27,32,10,12,"#6b4a35");
+    if(open){R(x+28,33,8,11,"#3b2a20");R(x+29,34,6,10,"#f6d38a");}
+    else{R(x+28,33,8,11,"#8a5a3a");R(x+34,38,1,1,"#f0c85a");}
+    R(x+26,44,12,1,"#d8c7a0");
+    R(x+5,42,1,2,"#f4a6b8");R(x+8,42,1,2,"#ffd98a");R(x+11,42,1,2,"#f4a6b8");R(x+40,42,1,2,"#ffd98a");
   }
   function wx(x,w){var P=W+w+8;return ((x%P)+P)%P-w-4;}
   function bg(){
@@ -1638,6 +1707,9 @@ window.addEventListener("DOMContentLoaded",function(){
   }
   function draw(){
     bg();
+    var ox0=Math.round(22-st.cam);if(ox0>-40)drawOven(ox0);
+    if(ox0>-34)steam(ox0+22,27,4,6);
+    if(st.hx<205)drawHouse(Math.round(st.hx),st.hx===HX);
     for(var i=0;i<5;i++){var on=(i+1)<=st.step;R(STOPS[i]+7,GROUND+4,3,3,on?"#5c7a5a":"#ffffff");}
     var cel=(st.step===6&&st.ph>=16),moving=Math.abs(st.x-st.tx)>0.6;
     var jump=cel?-Math.abs(Math.round(Math.sin(st.t/3)*4)):0;
@@ -1645,22 +1717,26 @@ window.addEventListener("DOMContentLoaded",function(){
     var bob=phase?-1:0;
     var bx=Math.round(st.x),by=GROUND-22+jump+bob;
     var ho=(st.step===6)?Math.min(1,st.ph/16):0;
-    var ox=Math.round(21*ho),lift=Math.round(Math.sin(ho*Math.PI)*5);
+    var ox=Math.round(15*ho),lift=Math.round(Math.sin(ho*Math.PI)*5);
     ctx.save();ctx.translate(ox,-lift);cake(bx+17);ctx.restore();
+    if(st.cam<50&&st.step<6){steam(bx+20,(st.step>=2?GY-17:GY-13),(st.cam<20?5:3),5);}
     R(bx+3,GROUND,10,1,"rgba(90,70,50,.18)");
     spr(TOP,bx,by,PAL);
     spr(phase?LEG_B:LEG_A,bx,by+18-bob,PAL);
     if(phase){R(bx+1,by+14,1,3,PAL.b);R(bx+14,by+15,1,2,PAL.b);}
     if(st.step===6&&ho>0&&ho<1){R(bx+14,by+12,4,2,PAL.b);R(bx+18,by+12,1,2,PAL.k);}
-    if(st.cx<210){var cj=cel?-Math.abs(Math.round(Math.sin(st.t/3+1)*3)):0;drawCat(Math.round(st.cx),GROUND-20+cj,Math.floor(st.t/(st.cx>CATX?3:5))%2,cel);
-      if(cel){var hr=Math.floor(st.t/2)%10;heart(Math.round(st.cx)+5,GROUND-28-hr);heart(Math.round(st.cx)-12,GROUND-30-((hr+5)%10));}}
-    if(cel){var sx=[[146,6],[166,3],[188,6],[136,14],[120,5]];
+    if(st.cx<210){var cj=cel?-Math.abs(Math.round(Math.sin(st.t/3+1)*3)):0;var cwalk=(Math.abs(st.cx-(st.step>=4?CATX:215))>0.6)||cel;drawCat(Math.round(st.cx),GROUND-22+cj,cwalk?(Math.floor(st.t/4)%2):0,cel);
+      if(cel){var hr=Math.floor(st.t/2)%10;heart(Math.round(st.cx)+5,GROUND-31-hr);heart(Math.round(st.cx)-12,GROUND-33-((hr+5)%10));}}
+    if(cel){var sx=[[104,8],[120,4],[138,10],[96,14],[150,6]];
       for(var s=0;s<sx.length;s++){if((Math.floor(st.t/4)+s)%2===0){var X=sx[s][0],Y=sx[s][1];R(X,Y-1,1,3,"#ffcf3f");R(X-1,Y,3,1,"#ffcf3f");}}}
   }
   function loop(){
     if(document.hidden)return;
     st.t++;
-    if(st.step===6){if(st.cx>CATX)st.cx=Math.max(CATX,st.cx-1.2);else st.ph++;}else{st.cx=215;st.ph=0;}
+    var hxT=(st.step===6)?HX:240;if(Math.abs(st.hx-hxT)>0.6)st.hx+=(hxT>st.hx?1:-1)*Math.min(2.4,Math.abs(hxT-st.hx));else st.hx=hxT;
+    var cxT=(st.step>=4)?CATX:215;if(Math.abs(st.cx-cxT)>0.6)st.cx+=(cxT>st.cx?1:-1)*Math.min(1.6,Math.abs(cxT-st.cx));else st.cx=cxT;
+    if(st.step===6&&st.hx===HX&&st.cx===CATX)st.ph++;else if(st.step!==6)st.ph=0;
+    var cT=CAMT[Math.min(st.step,6)-1];if(Math.abs(st.cam-cT)>0.6)st.cam+=(cT>st.cam?1:-1)*Math.min(1,Math.abs(cT-st.cam));else st.cam=cT;
     var d=st.tx-st.x;
     if(Math.abs(d)>0.6){var v=Math.min(1.4,Math.abs(d));st.x+=(d>0?1:-1)*v;st.sc+=(d>0?1:-1)*v;}else{st.x=st.tx;st.sc+=(st.step===6?0.3:0.6);}
     if(st.lf!==S.fill){if(st.lf!==null)st.pf=0;st.lf=S.fill;}
