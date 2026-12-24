@@ -6,7 +6,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吉門製甜 Jimon｜高雄前金區客製化鮮奶油蛋糕線上訂購 [v6.12]</title>
+<title>吉門製甜 Jimon｜高雄前金區客製化鮮奶油蛋糕線上訂購 [v6.13]</title>
 <meta name="description" content="吉門製甜 Jimon（高雄市前金區新田路182號）客製化鮮奶油蛋糕線上訂購：4吋、6吋、8吋，可選造型、鮮奶油口味、內餡與季節水果，線上組合並直接傳送訂單。週三公休。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://jimondessert.github.io/jimon-order/">
@@ -33,7 +33,9 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
 .sl{width:18px;height:2px;background:#ddd;}.sl.dn{background:var(--sgd);}
 .pw{padding:0 16px 4px;}.pb{height:3px;background:var(--bd);border-radius:99px;overflow:hidden;}
 .pf{height:100%;background:linear-gradient(90deg,var(--sgd),var(--sg));border-radius:99px;transition:width .4s;}
-.sec{display:none;padding:10px 16px 240px;}
+.sec{display:none;padding:10px 16px 200px;}
+#s5{padding-bottom:110px;}
+#s6{padding-bottom:40px;}
 .sec.on{display:block;}
 .stitle{font-size:24px;font-weight:700;color:var(--sgd);text-align:center;margin-bottom:4px;margin-top:12px;}
 .shint{text-align:center;font-size:16px;color:var(--txl);margin-bottom:14px;}
@@ -143,7 +145,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
 .totbar b{font-size:20px;color:var(--sgd);}
 #totBar5{position:fixed;left:12px;right:12px;bottom:10px;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;}
 .nav{flex-wrap:wrap;}
-.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:14px 16px 80px;background:linear-gradient(to top,var(--cr) 90%,transparent);z-index:9999;}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--cr) 92%,transparent);z-index:9999;}
 .bbk{flex:1;padding:18px 14px;border-radius:13px;border:2px solid var(--bd);background:#fff;font-size:16px;color:var(--txl);cursor:pointer;font-family:inherit;font-weight:700;min-height:58px;-webkit-appearance:none;appearance:none;}
 .bnx{flex:2;padding:18px 14px;border-radius:13px;border:none;background:linear-gradient(135deg,var(--sgd),var(--sg));font-size:17px;font-weight:700;color:#fff;cursor:pointer;min-height:58px;font-family:inherit;-webkit-appearance:none;appearance:none;}
 .bnx:disabled{opacity:.4;}
@@ -242,7 +244,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
     <div class="modal-btn skip" id="src-other" style="cursor:pointer;">其他管道（朋友介紹／路過店面等）</div>
   </div>
 </div>
-<div class="bearbar" aria-hidden="true"><canvas id="bearCv" width="200" height="52"></canvas></div>
+<div class="bearbar" aria-hidden="true"><canvas id="bearCv" width="143" height="52"></canvas></div>
 <div class="hd">
   <h1>🎂 吉門製甜</h1>
   <p>Jimon · 客製化鮮奶油蛋糕訂購</p>
@@ -525,6 +527,8 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
     <div class="pdet" id="det-dlv">
       📦 黑貓冷凍宅急便 +$290 · 全程低溫配送<br>
       ⚠️ 製作＋配送需要 3 個工作天，請提前預訂<br>
+      🚚 繁忙期（如年節）黑貓多半無法指定到貨日／時段，也不保證隔日到貨（約 1～3 個工作天，視實際配送狀況）<br>
+      🧧 黑貓農曆春節（正月初一、初二）不營業，不接單<br>
       💳 黑貓宅急便僅支援<strong>匯款</strong>付款，選擇後自動切換
     </div>
     <div class="pdet" id="det-lala">
@@ -535,7 +539,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
     </div>
     <div class="dlvf" id="dlvFields">
       <div class="dlvt">📦 黑貓冷凍宅急便配送資訊</div>
-      <div class="dlvw">⚠️ 製作＋配送需要 3 個工作天，請提前預訂</div>
+      <div class="dlvw">⚠️ 製作＋配送需要 3 個工作天，請提前預訂。繁忙期黑貓無法保證指定到貨日／時段，下方日期為「希望到貨日」，實際依黑貓配送為準。</div>
       <div>
         <div class="dlvlbl">配送日期 <span style="color:#c04040">*</span></div>
         <input class="inp" id="iDlvDate" type="date">
@@ -682,7 +686,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
     </button>
     <!-- 傳送按鈕區（複製後才顯示）-->
     <div id="sendBtns" style="display:none;">
-      <div style="text-align:center;font-size:14px;color:rgba(255,255,255,.92);margin-bottom:10px;font-weight:700;">✅ 已複製！請選擇平台私訊給闆娘</div>
+      <div style="text-align:center;font-size:14px;color:rgba(255,255,255,.92);margin-bottom:10px;font-weight:700;">✅ 已複製！建議用 LINE（免貼上），或選擇其他平台私訊闆娘</div>
       <a id="lineSend" href="#" style="display:none;align-items:center;justify-content:center;gap:8px;padding:16px 10px;margin-bottom:10px;border-radius:14px;background:#06c755;color:#fff;text-decoration:none;font-size:17px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2);">💚 LINE 一鍵送出訂單</a>
       <div style="display:flex;gap:10px;margin-bottom:10px;">
         <a href="https://m.me/lachoupatisserie" target="_blank"
@@ -755,7 +759,7 @@ body{background:var(--cr);color:var(--tx);min-height:100vh;}
 
   <!-- 私訊連結 -->
   <div class="soc">
-    <div class="sot">📨 複製完成後，點此傳送給闆娘</div>
+    <div class="sot">📨 點下方按鈕會自動複製訂單，開啟後貼上送出即可</div>
     <a class="sol fb" href="https://m.me/lachoupatisserie" target="_blank"><div class="soi">💙</div><div class="sot2"><strong>Facebook 私訊</strong><span>lachoupatisserie（第一推薦）</span></div><div class="soa">›</div></a>
     <a class="sol ig" href="https://ig.me/m/jimondessert" target="_blank"><div class="soi">💗</div><div class="sot2"><strong>Instagram 私訊</strong><span>@jimondessert</span></div><div class="soa">›</div></a>
   </div>
@@ -894,6 +898,7 @@ function calcTotal(){
 var LINE_OA="@297fhier";  // 店家 LINE 官方帳號 ID（例："@jimon"），填入後訂單頁會出現「LINE 一鍵送出」
 var CLOSED_WEEKDAYS=[3];  // 公休星期（0=日 … 3=三）
 var CLOSED_DATES=["2027-02-06", "2027-02-07", "2027-02-08", "2028-01-26", "2028-01-27", "2028-01-28", "2029-02-13", "2029-02-14", "2029-02-15", "2030-02-03", "2030-02-04", "2030-02-05", "2031-01-23", "2031-01-24", "2031-01-25"];  // 每年農曆正月初一至初三（已核對 2027–2031）；之後的年份需補上，格式 "2027-02-06"
+var DLV_CLOSED=CLOSED_DATES.filter(function(d,i){return i%3<2;});  // 黑貓：春節初一、初二不營業
 var MAX_AHEAD_DAYS=90;  // 最遠可預訂天數
 function dayStart(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
 function dateErr(dv,minDays,useClosed){
@@ -904,7 +909,8 @@ function dateErr(dv,minDays,useClosed){
   if(minDays===1){if(new Date(dv+"T23:59:59")<new Date(Date.now()+864e5))return "需大於 24 小時才來得及備料，請改選較晚的日期；急單請私訊跟闆娘討論";}
   else if(c<min)return "配送日期需在3個工作天後";
   if(c>max)return "最多可預訂 "+MAX_AHEAD_DAYS+" 天內，請選擇較近的日期";
-  if(useClosed){
+  if(useClosed==="dlv"){if(DLV_CLOSED.indexOf(dv)>-1)return "黑貓農曆春節（正月初一、初二）不營業，不接單，請選擇其他日期";}
+  else if(useClosed){
     if(CLOSED_WEEKDAYS.indexOf(c.getDay())>-1)return "每週三公休，請選擇其他日期";
     if(CLOSED_DATES.indexOf(dv)>-1)return "農曆春節（正月初一至初三）休息，請選擇其他日期";
   }
@@ -1115,7 +1121,7 @@ function validate5(){
     var dl=document.getElementById("iDlvLast5").value.trim();
     if(!dd){showErr("err-dlvdate","請選擇配送日期","iDlvDate");ok=false;}
     else{
-      var de2=dateErr(dd,3,false);
+      var de2=dateErr(dd,3,"dlv");
       if(de2){showErr("err-dlvdate",de2,"iDlvDate");ok=false;}
       else S.dlvDate=dd.replace(/-/g,"/");
     }
@@ -1218,6 +1224,11 @@ function renderOrder(){
 }
 
 function selAll(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,99999);}catch(e){}}
+function autoCopyOrder(){
+  var ta=document.getElementById("copyArea");if(!ta||!ta.value)return;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value);else{selAll(ta);document.execCommand("copy");}}catch(e){}
+  showToast("訂單已複製，到對話框貼上送出即可");
+}
 function setupLineSend(){
   var a=document.getElementById("lineSend");if(!a||!LINE_OA)return;
   a.href="https://line.me/R/oaMessage/"+encodeURIComponent(LINE_OA)+"/?"+encodeURIComponent(document.getElementById("copyArea").value);
@@ -1301,6 +1312,7 @@ function doRestart(){
 }
 
 window.addEventListener("DOMContentLoaded",function(){
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*='m.me/'],a[href*='ig.me/']");if(a&&document.getElementById("s6").classList.contains("on"))autoCopyOrder();},true);
   var t1=new Date(new Date().getTime()+24*60*60*1000);
   var t3=new Date();t3.setDate(t3.getDate()+3);
   var id=document.getElementById("iDate");if(id)id.min=fmtD(t1);
@@ -1308,7 +1320,7 @@ window.addEventListener("DOMContentLoaded",function(){
   var ld=document.getElementById("iLalaDate");if(ld)ld.min=fmtD(t1);
   var tmax=new Date();tmax.setDate(tmax.getDate()+MAX_AHEAD_DAYS);
   [id,dd,ld].forEach(function(e){if(e)e.max=fmtD(tmax);});
-  [["iDate","err-date",1,true],["iDlvDate","err-dlvdate",3,false],["iLalaDate","err-laladate",1,true]].forEach(function(c){
+  [["iDate","err-date",1,true],["iDlvDate","err-dlvdate",3,"dlv"],["iLalaDate","err-laladate",1,true]].forEach(function(c){
     var el=document.getElementById(c[0]);if(!el)return;
     el.addEventListener("change",function(){
       var er=dateErr(el.value,c[2],c[3]);
@@ -1787,7 +1799,13 @@ window.addEventListener("DOMContentLoaded",function(){
     [[12,47,"#f4a6b8"],[47,49,"#ffd98a"],[90,47,"#fff"],[128,50,"#f4a6b8"],[176,47,"#ffd98a"],[63,50,"#fff"],[150,48,"#a6d8e6"]].forEach(function(q){R(wx(q[0]-sc,2),q[1],2,2,q[2]);});
     for(var g=0;g<9;g++){var gx=wx(g*24+6-sc,3);R(gx,GROUND+1,1,2,"#a3c892");R(gx+2,GROUND+1,1,2,"#a3c892");}
   }
+  var CAMX=[0,0,0,10,25,57];
   function draw(){
+    var tgt=CAMX[Math.min(st.step,6)-1];st.camx=st.camx||0;
+    if(Math.abs(st.camx-tgt)>0.6)st.camx+=(tgt>st.camx?1:-1)*Math.min(1.6,Math.abs(tgt-st.camx));else st.camx=tgt;
+    ctx.save();ctx.translate(-Math.round(st.camx),0);drawScene();ctx.restore();
+  }
+  function drawScene(){
     bg();
     var ox0=Math.round(22-st.cam);if(ox0>-40)drawOven(ox0);
     if(ox0>-34)steam(ox0+22,27,4,6);
