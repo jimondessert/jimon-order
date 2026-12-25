@@ -6,7 +6,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>吉門製甜 Jimon｜高雄前金區客製化鮮奶油蛋糕線上訂購 [v6.13]</title>
+<title>吉門製甜 Jimon｜高雄前金區客製化鮮奶油蛋糕線上訂購 [v6.14]</title>
 <meta name="description" content="吉門製甜 Jimon（高雄市前金區新田路182號）客製化鮮奶油蛋糕線上訂購：4吋、6吋、8吋，可選造型、鮮奶油口味、內餡與季節水果，線上組合並直接傳送訂單。週三公休。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://jimondessert.github.io/jimon-order/">
@@ -898,6 +898,7 @@ function calcTotal(){
 var LINE_OA="@297fhier";  // 店家 LINE 官方帳號 ID（例："@jimon"），填入後訂單頁會出現「LINE 一鍵送出」
 var CLOSED_WEEKDAYS=[3];  // 公休星期（0=日 … 3=三）
 var CLOSED_DATES=["2027-02-06", "2027-02-07", "2027-02-08", "2028-01-26", "2028-01-27", "2028-01-28", "2029-02-13", "2029-02-14", "2029-02-15", "2030-02-03", "2030-02-04", "2030-02-05", "2031-01-23", "2031-01-24", "2031-01-25"];  // 每年農曆正月初一至初三（已核對 2027–2031）；之後的年份需補上，格式 "2027-02-06"
+var EXTRA_CLOSED=["2026-12-26","2026-12-27"];  // 臨時休息（家族旅遊）
 var DLV_CLOSED=CLOSED_DATES.filter(function(d,i){return i%3<2;});  // 黑貓：春節初一、初二不營業
 var MAX_AHEAD_DAYS=90;  // 最遠可預訂天數
 function dayStart(d){var x=new Date(d);x.setHours(0,0,0,0);return x;}
@@ -912,6 +913,7 @@ function dateErr(dv,minDays,useClosed){
   if(useClosed==="dlv"){if(DLV_CLOSED.indexOf(dv)>-1)return "黑貓農曆春節（正月初一、初二）不營業，不接單，請選擇其他日期";}
   else if(useClosed){
     if(CLOSED_WEEKDAYS.indexOf(c.getDay())>-1)return "每週三公休，請選擇其他日期";
+    if(EXTRA_CLOSED.indexOf(dv)>-1)return "12/26、12/27 暫停接單（店休），請選擇其他日期";
     if(CLOSED_DATES.indexOf(dv)>-1)return "農曆春節（正月初一至初三）休息，請選擇其他日期";
   }
   return "";
